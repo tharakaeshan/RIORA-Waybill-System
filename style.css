@@ -669,3 +669,22 @@ button,
   #authform{background:#fff;padding:28px;border-radius:26px;width:100%;max-width:360px}
   #authform button{width:100%;margin-top:14px}
 }
+
+/* Phone: keep the page inside the screen */
+@media screen and (max-width:950px){
+  main{grid-template-columns:minmax(0,1fr)}
+  .panel,.preview{min-width:0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:550px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+}
+
+@media screen and (max-width:550px){
+  main{padding:0 10px}
+  .panel,.preview{padding:16px}
+  .actions>*{flex:1 1 100%;text-align:center}
+  input,select,textarea{font-size:16px}
+  #label{padding:5mm}
+}
+@media print{ #label{zoom:1 !important} }

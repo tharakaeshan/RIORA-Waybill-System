@@ -574,3 +574,66 @@ document.addEventListener(
 
     }
 );
+
+/* =====================================
+   PHONE: SHARE PDF + FIT LABEL
+===================================== */
+let pdfFile = null, pdfKey = '';
+
+async function makePdf() {
+    const box = document.createElement('div');
+    box.style.cssText = 'position:fixed;left:-10000px;top:0;width:397px';
+    const copy = $('label').cloneNode(true);
+    copy.style.cssText = 'width:397px;max-width:none;zoom:1;margin:0';
+    box.append(copy);
+    document.body.append(box);
+    try {
+        const canvas = await html2canvas(copy, { scale: 3, backgroundColor: '#ffffff', windowWidth: 800 });
+        const pdf = new jspdf.jsPDF({ unit: 'mm', format: 'a6' });
+        const k = Math.min(101 / canvas.width, 144 / canvas.height);
+        const w = canvas.width * k, h = canvas.height * k;
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', (105 - w) / 2, (148 - h) / 2, w, h);
+        return new File([pdf.output('blob')], `${$('number').value}.pdf`, { type: 'application/pdf' });
+    } finally {
+        box.remove();
+    }
+}
+
+async function shareWaybill() {
+    // Laptop: normal print window
+    if (!matchMedia('(pointer: coarse)').matches || !navigator.share) return printWaybill();
+    if (!validate()) return;
+    update();
+    const button = $('share');
+    try {
+        const key = JSON.stringify(collect());
+        if (key !== pdfKey) {
+            button.textContent = 'Making PDF…';
+            pdfFile = await makePdf();
+            pdfKey = key;
+        }
+        if (!navigator.canShare || !navigator.canShare({ files: [pdfFile] })) return printWaybill();
+        await navigator.share({ files: [pdfFile], title: pdfFile.name });
+        button.textContent = 'Share / Save PDF';
+    } catch (e) {
+        if (e.name === 'NotAllowedError') { button.textContent = 'PDF ready: tap to share'; return; }
+        button.textContent = 'Share / Save PDF';
+        if (e.name !== 'AbortError') alert('Could not make the PDF. Check internet and try again.');
+    }
+}
+
+function fitLabel() {
+    const label = $('label');
+    label.style.zoom = 1;
+    if (innerWidth > 550) return;
+    const box = label.parentElement, s = getComputedStyle(box);
+    const room = box.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+    label.style.maxWidth = 'none';
+    label.style.zoom = Math.min(1, room / label.offsetWidth);
+}
+
+addEventListener('resize', fitLabel);
+document.addEventListener('DOMContentLoaded', () => {
+    if (matchMedia('(pointer: coarse)').matches) $('share').textContent = 'Share / Save PDF';
+    fitLabel();
+});
