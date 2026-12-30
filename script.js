@@ -582,17 +582,18 @@ let pdfFile = null, pdfKey = '';
 
 async function makePdf() {
     const box = document.createElement('div');
-    box.style.cssText = 'position:fixed;left:-10000px;top:0;width:397px';
+    box.style.cssText = 'position:fixed;left:-10000px;top:0;width:420px';
     const copy = $('label').cloneNode(true);
-    copy.style.cssText = 'width:397px;max-width:none;zoom:1;margin:0';
+    copy.className = 'pdf';
+    copy.removeAttribute('style');
+    // The copy keeps id="label" so the label styles still apply
     box.append(copy);
     document.body.append(box);
     try {
         const canvas = await html2canvas(copy, { scale: 3, backgroundColor: '#ffffff', windowWidth: 800 });
-        const pdf = new jspdf.jsPDF({ unit: 'mm', format: 'a6' });
-        const k = Math.min(101 / canvas.width, 144 / canvas.height);
-        const w = canvas.width * k, h = canvas.height * k;
-        pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', (105 - w) / 2, (148 - h) / 2, w, h);
+        // Same page and position as the old system: 101 x 144 mm label, top left
+        const pdf = new jspdf.jsPDF({ unit: 'mm', format: 'letter' });
+        pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 2, 2, 101, 144);
         return new File([pdf.output('blob')], `${$('number').value}.pdf`, { type: 'application/pdf' });
     } finally {
         box.remove();

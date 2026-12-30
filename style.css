@@ -688,3 +688,98 @@ button,
   #label{padding:5mm}
 }
 @media print{ #label{zoom:1 !important} }
+
+/* PDF share: same sizes as print (101 x 144 mm) */
+#label.pdf {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+
+        width: 101mm !important;
+        height: 144mm !important;
+        min-height: 144mm !important;
+        max-height: 144mm !important;
+        max-width: none !important;
+
+        margin: 2mm auto !important;
+        padding: 3mm 3.5mm !important;
+
+        background: white !important;
+        border: 2px solid #000000 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+#label.pdf .labelhead {
+        padding-bottom: 5px !important;
+    }
+#label.pdf .labelhead h1 {
+        font-size: 26px !important;
+    }
+#label.pdf .sender {
+        padding: 6px 0 !important;
+        font-size: 10px !important;
+        line-height: 1.3 !important;
+    }
+#label.pdf .recipient {
+        padding: 6px 0 !important;
+    }
+#label.pdf .recipient h2 {
+        font-size: 14px !important;
+        margin: 4px 0 !important;
+    }
+#label.pdf .recipient p {
+        margin: 3px 0 !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        line-height: 1.3 !important;
+    }
+#label.pdf .recipient #paddress {
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        line-height: 1.35 !important;
+        margin: 4px 0 !important;
+    }
+#label.pdf .bigcod {
+        padding: 8px 10px !important;
+        background: #111827 !important;
+        color: white !important;
+    }
+#label.pdf .bigcod strong {
+        font-size: 18px !important;
+    }
+#label.pdf .details {
+        margin: 6px 0 !important;
+    }
+#label.pdf .details > div {
+        padding: 5px 7px !important;
+    }
+#label.pdf .details small {
+        margin-bottom: 2px !important;
+        font-size: 8px !important;
+    }
+#label.pdf .details strong {
+        font-size: 11px !important;
+    }
+#label.pdf .contents {
+        padding: 5px 0 !important;
+        font-size: 11px !important;
+    }
+#label.pdf .contents p {
+        margin: 3px 0 !important;
+    }
+#label.pdf .postal-barcode-space {
+        height: 52px !important;
+        margin: 5px 0 !important;
+        border: 1.5px dashed #777 !important;
+        background: white !important;
+    }
+#label.pdf footer {
+        padding-top: 5px !important;
+        margin-top: 4px !important;
+        font-size: 9px !important;
+    }
