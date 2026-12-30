@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RIORA Waybill Viewer</title>
+<style>body{font-family:Arial,sans-serif;background:#f3f4f9;color:#14162b;margin:0;padding:20px}div{background:#fff;border-radius:18px;padding:18px;overflow-x:auto;margin-top:14px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid #eee}</style></head>
+<body><h2>RIORA Waybill Viewer</h2><p>Open a backup .json file. Works without internet.</p><input type="file" id="f" accept=".json"><div id="o">No file opened.</div>
+<script>
+const esc=v=>String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const keys=['number','date','name','phone','address','contents','qty','payment','cod','fee','courier'];
+document.getElementById('f').onchange=async e=>{const o=document.getElementById('o');try{
+const list=JSON.parse(await e.target.files[0].text()).waybills;
+o.innerHTML='<p>'+list.length+' waybills</p><table><tr>'+keys.map(k=>'<th>'+k+'</th>').join('')+'</tr>'+list.map(w=>'<tr>'+keys.map(k=>'<td>'+esc(w[k])+'</td>').join('')+'</tr>').join('')+'</table>';
+}catch{o.textContent='Could not read that file.'}};
+</script></body></html>

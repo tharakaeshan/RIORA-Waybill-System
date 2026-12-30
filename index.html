@@ -1,0 +1,298 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RIORA Waybill System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="top no-print">
+        <div>
+            <h1>RIORA Waybill System</h1>
+            <p>Custom parcel labels · Offline ready</p>
+        </div>
+
+        <div class="topbtns"><span id="status">Connecting…</span>
+        <button onclick="newWaybill()">+ New Waybill</button>
+        <button id="folder">Set backup folder</button>
+        <button id="logout">Log out</button></div>
+    </header>
+
+    <main>
+
+        <!-- WAYBILL FORM -->
+        <section class="panel no-print">
+
+            <h2>Parcel Information</h2>
+
+            <div class="grid">
+
+                <label>
+                    Waybill Number
+                    <input id="number" readonly>
+                </label>
+
+                <label>
+                    Date
+                    <input type="date" id="date">
+                </label>
+
+                <label>
+                    Customer Name
+                    <input id="name" placeholder="Receiver full name">
+                </label>
+
+                <label>
+                    Customer Phone
+                    <input id="phone" type="tel" placeholder="07XXXXXXXX">
+                </label>
+
+                <label class="wide">
+                    Delivery Address
+                    <textarea id="address" rows="3"
+                        placeholder="Full address"></textarea>
+                </label>
+
+                <label>
+                    Secondary Phone
+                    <input id="phone2" type="tel">
+                </label>
+
+                <label>
+                    Courier Service
+                    <input id="courier"
+                        placeholder="Courier name (optional)">
+                </label>
+
+                <label>
+                    Payment Type
+                    <select id="payment">
+                        <option>Cash on Delivery</option>
+                        <option>Prepaid</option>
+                    </select>
+                </label>
+
+                <label>
+                    COD Amount (Rs.)
+                    <input id="cod" type="number"
+                        min="0" step="0.01" value="0">
+                </label>
+
+                <label>
+                    Delivery Fee (Rs.)
+                    <input id="fee" type="number"
+                        min="0" step="0.01" value="0">
+                </label>
+
+                <label>
+                    Parcel Contents
+                    <input id="contents"
+                        placeholder="e.g. Charger x 1">
+                </label>
+
+                <label>
+                    Quantity
+                    <input id="qty" type="number"
+                        min="1" step="1" value="1">
+                </label>
+
+                <label class="wide">
+                    Delivery Instructions
+                    <textarea id="notes" rows="2"
+                        placeholder="Optional"></textarea>
+                </label>
+
+            </div>
+
+            <div class="actions">
+
+                <button onclick="saveWaybill()">
+                    Save Waybill
+                </button>
+
+                <button class="green" onclick="printWaybill()">
+                    Print / Save PDF
+                </button>
+
+                <button class="light" onclick="newWaybill()">
+                    New Waybill
+                </button>
+
+            </div>
+
+            <p class="hint">
+                Print settings: A6 paper, 100% scale,
+                margins none or minimum.
+                The label can also print on A4.
+            </p>
+
+            <!-- SAVED WAYBILLS -->
+            <h2>Saved Waybills</h2>
+
+            <input id="search"
+                placeholder="Search by number, name or phone">
+
+            <div id="history"></div>
+
+            <p class="hint">
+                Saved to your private cloud account and synced between devices. Export a backup regularly.
+            </p>
+
+            <div class="actions">
+
+                <button class="light" onclick="exportData()">
+                    Export Backup
+                </button>
+
+                <label class="import">
+                    Import Backup
+                    <input type="file"
+                        accept="application/json"
+                        id="import" hidden>
+                </label>
+
+            </div>
+
+        </section>
+
+        <!-- WAYBILL PREVIEW -->
+        <section class="preview">
+
+            <div class="previewhead no-print">
+                <h2>Waybill Preview</h2>
+                <span>A6 shipping label</span>
+            </div>
+
+            <article id="label">
+
+                <!-- BRAND HEADER -->
+                <div class="labelhead">
+
+                    <div>
+                        <h1>RIORA</h1>
+                        <strong>
+                            Smart Accessories. Reliable Service.
+                        </strong>
+                    </div>
+
+                    <div class="tag">
+                        PARCEL<br>WAYBILL
+                    </div>
+
+                </div>
+
+                <!-- SENDER -->
+                <div class="sender">
+
+                    <b>FROM</b>
+
+                    <div>
+                        <strong>Tharaka Eshan</strong><br>
+                        42/A3, Hindurangala, Kiriella,
+                        Rathnapura<br>
+                        072 516 0241
+                    </div>
+
+                </div>
+
+                <!-- RECEIVER -->
+                <div class="recipient">
+
+                    <b>DELIVER TO</b>
+
+                    <h2 id="pname">Customer Name</h2>
+
+                    <p id="paddress">Delivery Address</p>
+
+                    <p>
+                        <strong>PHONE: </strong>
+                        <span id="pphone">—</span>
+                    </p>
+
+                    <p id="psecondary"></p>
+
+                </div>
+
+                <!-- COD -->
+                <div class="bigcod">
+
+                    <span id="ppayment">
+                        CASH ON DELIVERY
+                    </span>
+
+                    <strong id="pcod">Rs. 0.00</strong>
+
+                </div>
+
+                <!-- WAYBILL DETAILS -->
+                <div class="details">
+
+                    <div>
+                        <small>WAYBILL NO.</small>
+                        <strong id="pnumber"></strong>
+                    </div>
+
+                    <div>
+                        <small>DATE</small>
+                        <strong id="pdate"></strong>
+                    </div>
+
+                    <div>
+                        <small>COURIER</small>
+                        <strong id="pcourier">—</strong>
+                    </div>
+
+                    <div>
+                        <small>DELIVERY FEE</small>
+                        <strong id="pfee">Rs. 0.00</strong>
+                    </div>
+
+                </div>
+
+                <!-- PARCEL CONTENTS -->
+                <div class="contents">
+
+                    <b>PARCEL DETAILS</b>
+
+                    <p>
+                        <span id="pcontents">—</span>
+                        · Qty: <span id="pqty">1</span>
+                    </p>
+
+                    <p id="pnotes"></p>
+
+                </div>
+
+                <!-- POST OFFICE BARCODE STICKER AREA -->
+                <div class="postal-barcode-space">
+                    <span>BARCODE AREA</span>
+                </div>
+
+                <!-- FOOTER -->
+                <footer>
+                    RIORA · Handle with care · Thank you!
+                </footer>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <div id="auth" class="no-print"><form id="authform">
+        <h2>RIORA Waybill</h2><p>Sign in with your RIORA Business Manager account.</p>
+        <input id="email" type="email" autocomplete="username" placeholder="Email" required>
+        <input id="pass" type="password" autocomplete="current-password" placeholder="Password" required>
+        <button>Sign in</button><p id="authmsg" role="status"></p></form></div>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
